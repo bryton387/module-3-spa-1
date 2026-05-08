@@ -1,7 +1,7 @@
 import React from 'react';
 import ProjectCard from './ProjectCard';
 
-const ProjectList = ({ projects }) => {
+const ProjectList = ({ projects, onRemoveProject }) => {
   return (
     <div className="project-list">
       {projects.length === 0 ? (
@@ -9,7 +9,11 @@ const ProjectList = ({ projects }) => {
       ) : (
         <>
           {projects.map(project => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard 
+              key={project.id} 
+              project={project} 
+              onRemoveProject={onRemoveProject} 
+            />
           ))}
         </>
       )}

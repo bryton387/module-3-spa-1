@@ -1,6 +1,6 @@
 import React from 'react';
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, onRemoveProject }) => {
   return (
     <div className="project-card">
       {project.image && (
@@ -9,6 +9,9 @@ const ProjectCard = ({ project }) => {
       <div className="project-content">
         <h3>{project.title}</h3>
         <p>{project.description}</p>
+        <button onClick={() => onRemoveProject(project.id)} className="delete-btn">
+          Remove
+        </button>
       </div>
     </div>
   );

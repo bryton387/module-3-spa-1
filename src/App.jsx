@@ -15,6 +15,10 @@ function App() {
     setProjects([...projects, { ...project, id: Date.now() }]);
   };
 
+  const removeProject = (id) => {
+    setProjects(projects.filter(project => project.id !== id));
+  };
+
   const filteredProjects = projects.filter(project =>
     project.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
@@ -30,7 +34,7 @@ function App() {
           onSearchChange={setSearchTerm}
         />
         <ProjectForm onAddProject={addProject} />
-        <ProjectList projects={filteredProjects} />
+        <ProjectList projects={filteredProjects} onRemoveProject={removeProject} />
       </main>
     </div>
   );
