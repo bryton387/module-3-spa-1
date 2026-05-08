@@ -1,6 +1,12 @@
 import React from 'react';
 
 const ProjectCard = ({ project, onRemoveProject }) => {
+  const handleDelete = () => {
+    if (window.confirm(`Are you sure you want to delete "${project.title}"?`)) {
+      onRemoveProject(project.id);
+    }
+  };
+
   return (
     <div className="project-card">
       {project.image && (
@@ -9,7 +15,7 @@ const ProjectCard = ({ project, onRemoveProject }) => {
       <div className="project-content">
         <h3>{project.title}</h3>
         <p>{project.description}</p>
-        <button onClick={() => onRemoveProject(project.id)} className="delete-btn">
+        <button onClick={handleDelete} className="delete-btn">
           Remove
         </button>
       </div>
