@@ -5,7 +5,10 @@ import SearchBar from './components/SearchBar';
 import './App.css';
 
 function App() {
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState([
+    { id: 1, title: 'Project Alpha', description: 'A sample project to demonstrate the portfolio.', image: '' },
+    { id: 2, title: 'Project Beta', description: 'Another sample project with more details.', image: '' }
+  ]);
   const [searchTerm, setSearchTerm] = useState('');
 
   const addProject = (project) => {
