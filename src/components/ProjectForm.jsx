@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 
 const ProjectForm = ({ onAddProject }) => {
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [imageUrl, setImageUrl] = useState('');
+  const [formData, setFormData] = useState({
+    title: '',
+    description: '',
+    category: 'Web App',
+    imageUrl: ''
+  });
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
@@ -21,53 +24,82 @@ const ProjectForm = ({ onAddProject }) => {
     };
   }, [success]);
 
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((currentFormData) => ({
+      ...currentFormData,
+      [name]: value
+    }));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
     setSuccess('');
 
-    if (!title.trim()) {
+    if (!formData.title.trim()) {
       setError('Title is required');
       return;
     }
-    if (!description.trim()) {
+    if (!formData.description.trim()) {
       setError('Description is required');
       return;
     }
 
     onAddProject({
-      title: title.trim(),
-      description: description.trim(),
-      image: imageUrl.trim()
+      title: formData.title.trim(),
+      description: formData.description.trim(),
+      category: formData.category,
+      image: formData.imageUrl.trim()
     });
 
-    setTitle('');
-    setDescription('');
-    setImageUrl('');
+    setFormData({
+      title: '',
+      description: '',
+      category: 'Web App',
+      imageUrl: ''
+    });
     setSuccess('Project added successfully!');
   };
 
   return (
     <form onSubmit={handleSubmit} className="project-form">
-      <h2>Add New Project</h2>
       {error && <div className="error-message">{error}</div>}
       {success && <div className="success-message">{success}</div>}
-      <div className="form-group">
-        <label htmlFor="title">Title:</label>
-        <input
-          type="text"
-          id="title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          required
-        />
+      <div className="form-grid">
+        <div className="form-group">
+          <label htmlFor="title">Title:</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="form-group">
+          <label htmlFor="category">Category:</label>
+          <select
+            id="category"
+            name="category"
+            value={formData.category}
+            onChange={handleChange}
+          >
+            <option value="Web App">Web App</option>
+            <option value="Design">Design</option>
+            <option value="Mobile">Mobile</option>
+            <option value="Branding">Branding</option>
+          </select>
+        </div>
       </div>
       <div className="form-group">
         <label htmlFor="description">Description:</label>
         <textarea
           id="description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
+          name="description"
+          value={formData.description}
+          onChange={handleChange}
           required
         />
       </div>
@@ -76,10 +108,18 @@ const ProjectForm = ({ onAddProject }) => {
         <input
           type="text"
           id="imageUrl"
-          value={imageUrl}
-          onChange={(e) => setImageUrl(e.target.value)}
+          name="imageUrl"
+          value={formData.imageUrl}
+          onChange={handleChange}
+          placeholder="https://example.com/project-image.jpg"
         />
       </div>
+      {formData.imageUrl.trim() && (
+        <div className="image-preview">
+          <p>Live image preview</p>
+          <img src={formData.imageUrl} alt="Project preview" />
+        </div>
+      )}
       <button type="submit">Add Project</button>
     </form>
   );
