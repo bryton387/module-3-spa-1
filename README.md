@@ -1,16 +1,40 @@
-# React + Vite
+# My Portfolio SPA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single page application built with React for showcasing projects.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Display a list of projects
+- Add new projects dynamically
+- Search projects by title
+- Remove projects
+- Responsive design
 
-## React Compiler
+## Components
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `App`: Main application component
+- `ProjectList`: Displays a list of projects
+- `ProjectForm`: Form to add new projects
+- `SearchBar`: Search input with clear button
+- `ProjectCard`: Individual project display
+- `Footer`: Application footer
 
-## Expanding the ESLint configuration
+## State Management
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Uses React hooks (`useState`) for managing projects and search term
+- Projects are stored in state as an array of objects
+- Search term is used to filter projects dynamically
+
+## Styling
+
+- Custom CSS with gradients, shadows, and responsive design
+- Hover effects and transitions for interactive elements
+
+## How to Run
+
+1. Install dependencies: `npm install`
+2. Start development server: `npm run dev`
+
+## Build for Production
+
+- Run `npm run build` to create a production build
