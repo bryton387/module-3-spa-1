@@ -4,20 +4,47 @@ const ProjectForm = ({ onAddProject }) => {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [imageUrl, setImageUrl] = useState('');
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (title.trim() && description.trim()) {
-      onAddProject({ title, description, image: imageUrl });
-      setTitle('');
-      setDescription('');
-      setImageUrl('');
+    // Reset messages
+    setError('');
+    setSuccess('');
+
+    // Validation
+    if (!title.trim()) {
+      setError('Title is required');
+      return;
     }
+    if (!description.trim()) {
+      setError('Description is required');
+      return;
+    }
+
+    // Add project
+    onAddProject({ title, description, image: imageUrl });
+    
+    // Clear form
+    setTitle('');
+    setDescription('');
+    setImageUrl('');
+    
+    // Show success message
+    setSuccess('Project added successfully!');
+    
+    // Hide success message after 3 seconds
+    setTimeout(() => {
+      setSuccess('');
+    }, 3000);
   };
 
   return (
     <form onSubmit={handleSubmit} className="project-form">
       <h2>Add New Project</h2>
+      {error && <div className="error-message">{error}</div>}
+      {success && <div className="success-message">{success}</div>}
       <div className="form-group">
         <label htmlFor="title">Title:</label>
         <input
