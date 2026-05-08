@@ -1,5 +1,3 @@
-import React from 'react';
-
 const ProjectCard = ({ project, onRemoveProject }) => {
   const handleDelete = () => {
     if (window.confirm(`Are you sure you want to delete "${project.title}"?`)) {

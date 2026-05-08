@@ -1,9 +1,11 @@
-import React from 'react';
-
 const SearchBar = ({ searchTerm, onSearchChange, onClearSearch }) => {
   return (
     <div className="search-bar">
+      <label className="sr-only" htmlFor="project-search">
+        Search projects
+      </label>
       <input
+        id="project-search"
         type="text"
         placeholder="Search projects..."
         value={searchTerm}
@@ -11,7 +13,12 @@ const SearchBar = ({ searchTerm, onSearchChange, onClearSearch }) => {
         className="search-input"
       />
       {searchTerm.trim() !== '' && (
-        <button onClick={onClearSearch} className="clear-btn">
+        <button
+          type="button"
+          onClick={onClearSearch}
+          className="clear-btn"
+          aria-label="Clear project search"
+        >
           ✕
         </button>
       )}

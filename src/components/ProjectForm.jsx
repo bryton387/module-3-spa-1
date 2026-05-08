@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const ProjectForm = ({ onAddProject }) => {
   const [title, setTitle] = useState('');
@@ -7,13 +7,25 @@ const ProjectForm = ({ onAddProject }) => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
+  useEffect(() => {
+    if (!success) {
+      return undefined;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setSuccess('');
+    }, 3000);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [success]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Reset messages
     setError('');
     setSuccess('');
 
-    // Validation
     if (!title.trim()) {
       setError('Title is required');
       return;
@@ -23,21 +35,16 @@ const ProjectForm = ({ onAddProject }) => {
       return;
     }
 
-    // Add project
-    onAddProject({ title, description, image: imageUrl });
-    
-    // Clear form
+    onAddProject({
+      title: title.trim(),
+      description: description.trim(),
+      image: imageUrl.trim()
+    });
+
     setTitle('');
     setDescription('');
     setImageUrl('');
-    
-    // Show success message
     setSuccess('Project added successfully!');
-    
-    // Hide success message after 3 seconds
-    setTimeout(() => {
-      setSuccess('');
-    }, 3000);
   };
 
   return (

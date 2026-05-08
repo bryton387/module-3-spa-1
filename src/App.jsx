@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ProjectList from './components/ProjectList';
 import ProjectForm from './components/ProjectForm';
 import SearchBar from './components/SearchBar';
@@ -13,11 +13,16 @@ function App() {
   const [searchTerm, setSearchTerm] = useState('');
 
   const addProject = (project) => {
-    setProjects([...projects, { ...project, id: Date.now() }]);
+    setProjects((currentProjects) => [
+      ...currentProjects,
+      { ...project, id: Date.now() }
+    ]);
   };
 
   const removeProject = (id) => {
-    setProjects(projects.filter(project => project.id !== id));
+    setProjects((currentProjects) =>
+      currentProjects.filter((project) => project.id !== id)
+    );
   };
 
   const clearSearch = () => {
