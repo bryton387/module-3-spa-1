@@ -19,6 +19,10 @@ function App() {
     setProjects(projects.filter(project => project.id !== id));
   };
 
+  const clearSearch = () => {
+    setSearchTerm('');
+  };
+
   const filteredProjects = projects.filter(project =>
     project.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
@@ -32,6 +36,7 @@ function App() {
         <SearchBar
           searchTerm={searchTerm}
           onSearchChange={setSearchTerm}
+          onClearSearch={clearSearch}
         />
         <ProjectForm onAddProject={addProject} />
         <ProjectList projects={filteredProjects} onRemoveProject={removeProject} />
