@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import ProjectList from './components/ProjectList';
 import ProjectForm from './components/ProjectForm';
 import SearchBar from './components/SearchBar';
+import Footer from './components/Footer';
 import './App.css';
 
 function App() {
@@ -41,6 +42,7 @@ function App() {
         <ProjectForm onAddProject={addProject} />
         <ProjectList projects={filteredProjects} onRemoveProject={removeProject} />
       </main>
+      <Footer />
     </div>
   );
 }
